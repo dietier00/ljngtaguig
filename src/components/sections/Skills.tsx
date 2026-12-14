@@ -1,19 +1,7 @@
 import SectionHeading from "../ui/SectionHeading";
-
-const skills = [
-  "TypeScript",
-  "React",
-  "Next.js",
-  "Laravel",
-  "PHP",
-  "JavaScript",
-  "Tailwind CSS",
-  "MySQL",
-  "Git",
-  "GSAP",
-  "UI/UX",
-  "Figma",
-];
+import ToolGroup from "../ui/ToolGroup";
+import { skillGroups } from "@/app/data/skills";
+import '@/components/ui/logo.css';
 
 export default function Skills() {
   return (
@@ -22,17 +10,18 @@ export default function Skills() {
 
         <SectionHeading
           eyebrow="04 — Skills"
-          title="Tools I work with."
+          title="Tools and languages I work with."
+          description="A quick look at the web development and data analytics tools I use most often."
         />
 
-        <div className="flex flex-wrap gap-3">
-          {skills.map((skill) => (
-            <span
-              key={skill}
-              className="rounded-full border border-zinc-300 px-5 py-3 text-sm transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900"
-            >
-              {skill}
-            </span>
+        <div className="grid gap-6 lg:grid-cols-2">
+          {skillGroups.map((group) => (
+            <ToolGroup
+              key={group.title}
+              title={group.title}
+              description={group.description}
+              items={group.items}
+            />
           ))}
         </div>
 

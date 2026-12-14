@@ -18,7 +18,7 @@ export default function Hero() {
             className="mb-4 text-sm uppercase tracking-[0.3em] text-zinc-500 dark:text-zinc-400"
             style={{ fontFamily: "opti" }}
           >
-            Web Developer | UI/UX Designer | Data Analytics | SQL
+            Web Developer | UI/UX Designer | Data Analytics
           </p>
 
           <h1
@@ -32,7 +32,8 @@ export default function Hero() {
             className="mt-8 max-w-xl text-base leading-7 text-zinc-600 dark:text-zinc-400 md:text-lg"
             style={{ fontFamily: "opti" }}
           >
-           
+            I’m Dyter LJ Federiz. This portfolio highlights my
+            work in web development, UI/UX design, data analytics, and project delivery.
           </p>
 
           {/* CTA */}

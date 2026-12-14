@@ -1,9 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import ProgressBar from "@/components/layout/ProgressBar";
 import Preloader from "@/components/animations/Preloader";
 import { Analytics } from "@vercel/analytics/next";
+
+const siteUrl = "https://ljngtaguig.vercel.app";
+const siteName = "LJ ng Taguig";
+const siteDescription =
+  "Dyter LJ Federiz's portfolio showcasing web development, UI/UX design, data analytics, SQL, and project work.";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,40 +21,61 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "LJ ng Taguig",
+    default: siteName,
     template: "%s | LJ ng Taguig",
   },
-  description:
-    "My personal portfolio website showcases my skills, projects, and experiences in web development and data science.",
+  metadataBase: new URL(siteUrl),
+  applicationName: siteName,
+  description: siteDescription,
   keywords: [
     "LJ ng Taguig",
     "Dyter LJ",
     "Dyter LJ Federiz",
     "portfolio",
+    "portfolio website",
     "web development",
+    "web developer",
+    "ui ux designer",
     "data analysis",
     "data science",
+    "data analytics",
+    "sql",
     "projects",
     "skills",
     "experiences",
   ],
-  authors: [{ name: "Dyter LJ Federiz", url: "https://ljngtaguig.vercel.app/" }],
+  authors: [{ name: "Dyter LJ Federiz", url: siteUrl }],
   creator: "Dyter LJ Federiz",
+  category: "portfolio",
   verification: {
     google: "dCvJGHn0bZM7enxFcHuXi82DlyelxmUJDwkjSj5hin0",
+  },
+  alternates: {
+    canonical: "/",
   },
   openGraph: {
     type: "website",
     locale: "en_PH",
-    url: "https://ljngtaguig.vercel.app/",
-    title: "LJ ng Taguig",
-    description:
-      "My personal portfolio website showcases my skills, projects, and experiences in web development and data science.",
-    siteName: "LJ ng Taguig",
+    url: siteUrl,
+    title: "Dyter LJ Federiz Portfolio",
+    description: siteDescription,
+    siteName,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Dyter LJ Federiz Portfolio",
+    description: siteDescription,
   },
   robots: {
-    index: process.env.NODE_ENV === "production",
-    follow: process.env.NODE_ENV === "production",
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
   icons: {
     icon: [
@@ -96,6 +121,31 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <link rel="stylesheet" href="/fonts/stylesheet.css" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Person",
+                  name: "Dyter LJ Federiz",
+                  alternateName: ["Dyter LJ", "LJ ng Taguig"],
+                  url: siteUrl,
+                  jobTitle: "Web Developer",
+                  sameAs: [siteUrl],
+                  description: siteDescription,
+                },
+                {
+                  "@type": "WebSite",
+                  name: siteName,
+                  url: siteUrl,
+                  description: siteDescription,
+                },
+              ],
+            }),
+          }}
+        />
       </head>
       <body className="min-h-screen bg-zinc-50">
         <Preloader />
@@ -105,7 +155,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     }}
   />
 
-  <ProgressBar />
   <Analytics />
 
   {children}

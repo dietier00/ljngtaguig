@@ -3,18 +3,17 @@ import SectionHeading from "../ui/SectionHeading";
 const experiences = [
   {
     period: "2026",
-    role: "IT / Software Development Intern",
-    company: "Company Name",
+    role: "Logistics Intern",
+    company: "Sanitary Care Products Asia, Inc (SCPA)",
     description:
-      "Worked on internal applications, data visualization, automation, and system development.",
+      "Worked on logistics operations such as Proof of Delivery (POD) receiving and processing and data entry using MS Excel. Developed a system for motorpool that allows the end-user to easily track and monitor the status of vehicles in the motorpool. Proposed an automation workflow to easily dispatch and retrieve the PODs from the warehouse to the customers.",
   },
-
   {
     period: "2025",
     role: "Student Developer",
     company: "Academic / Personal Projects",
     description:
-      "Designed and developed web applications using modern frontend and backend technologies.",
+      "Designed and developed web applications using modern & traditional frontend and backend technologies. Built an e-Commerce web application with AI Analytics for our capstone project using PHP, MySQL, HTML, TailwindCSS & DaisyUI, and JavaScript.",
   },
 ];
 
@@ -25,7 +24,7 @@ export default function Experience() {
 
         <SectionHeading
           eyebrow="03 — Experience"
-          title="Where I've worked."
+          title="My journey so far."
         />
 
         <div className="divide-y divide-zinc-200 border-y border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">

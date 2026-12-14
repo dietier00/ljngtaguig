@@ -28,7 +28,7 @@ export default function Navbar() {
           <h1 className="text-xl font-bold" style={{ fontFamily: "astra" }}>
             D
             <TextType 
-              texts={["yts","esigner","eveloper"]}
+              texts={["yts","ata analysis","eveloper", "esigner"]}
               typingSpeed={100}
               deletingSpeed={70}
               pauseDuration={1500}
